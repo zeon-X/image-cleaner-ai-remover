@@ -46,6 +46,20 @@ sudo mv imgclean.sh /usr/local/bin/imgclean
 
 ## 3. Run from your Images (Branding) folder
 
+### Quick flag reference
+
+| Flag           | Description                                                           |
+| -------------- | --------------------------------------------------------------------- |
+| `-f <folder>`  | Required. Target folder (relative or absolute).                       |
+| `-p <purpose>` | Required label: `social`, `web`, `print` (used for labeling/logging). |
+| `-i <image>`   | Process one image inside the folder.                                  |
+| `-n <prefix>`  | Custom output filename prefix (default: folder name).                 |
+| `-o <outdir>`  | Custom output directory (default: `<folder>/cleaned`).                |
+| `-O`           | Enable optimization (compress file size, no resize).                  |
+| `-R <WxH>`     | Resize (must be used with `-O`), for example `-R 1080x1080`.          |
+| `-d`           | Dry run only (preview, no changes).                                   |
+| `-h`           | Show help.                                                            |
+
 ### Batch: all images in a folder
 
 ```bash
@@ -65,6 +79,18 @@ imgclean -f rich-cotton -p social -i "ChatGPT Image May 15, 2026, 02_40_37 PM.pn
 imgclean -f gozeonx -p social -n gzx -o ./exports/social
 ```
 
+### Optimize only (no resize)
+
+```bash
+imgclean -f rich-cotton -p social -O
+```
+
+### Optimize + resize
+
+```bash
+imgclean -f rich-cotton -p social -O -R 1080x1080
+```
+
 ### Dry run first (see what would happen, no changes)
 
 ```bash
@@ -73,12 +99,12 @@ imgclean -f gozeonx -p social -d
 
 ## What it does per file
 
-| Step | Action                                                                                                      |
-| ---- | ----------------------------------------------------------------------------------------------------------- |
-| 1    | Reads EXIF/XMP metadata. If a prompt/description exists, extracts a slug from it.                           |
-| 2    | Optimizes based on `-p`: `social` (1080x1080, <=500KB), `web` (<=1920px, <=200KB), `print` (lossless copy). |
-| 3    | Strips all metadata from the output.                                                                        |
-| 4    | Renames as `prefix-hint-random6.ext` or `prefix-random6.ext` if no hint is found.                           |
+| Step | Action                                                                                                             |
+| ---- | ------------------------------------------------------------------------------------------------------------------ |
+| 1    | Reads EXIF/XMP metadata. If a prompt/description exists, extracts a slug from it.                                  |
+| 2    | Creates a renamed output copy. If `-O` is used, applies optimization; if `-R` is also set, resizes to that target. |
+| 3    | Strips all metadata from the output.                                                                               |
+| 4    | Renames as `prefix-hint-random6.ext` or `prefix-random6.ext` if no hint is found.                                  |
 
 ## Troubleshooting
 
@@ -89,6 +115,14 @@ This path usually needs admin permissions. Use `sudo install ...` (recommended) 
 ### 2) `${ext,,}: bad substitution`
 
 This happens when the script runs with an older Bash (macOS system Bash is often 3.2), because `${var,,}` needs Bash 4+.
+
+Note: current `imgclean.sh` in this repo no longer uses `${var,,}`. This error usually means your installed `/usr/local/bin/imgclean` is an older copy.
+
+Reinstall from the latest script:
+
+```bash
+sudo install -m 755 imgclean.sh /usr/local/bin/imgclean
+```
 
 Install modern Bash:
 
