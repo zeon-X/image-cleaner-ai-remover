@@ -1,0 +1,7 @@
+# RICH-COTTON
+imgclean -f rich-cotton -p social -n rcg
+imgclean -f rich-cotton -p web -n rcg
+
+# GOZEONX
+imgclean -f gozeonx -p social -n gzx
+imgclean -f gozeonx -p web -n gzx

@@ -1,0 +1,125 @@
+╔══════════════════════════════════════════════════════════════════╗
+║              imgclean  •  Command Reference                      ║
+╚══════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FLAGS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  -f <folder>       REQUIRED. Target folder (relative or absolute)
+  -p <purpose>      REQUIRED. Label: social | web | print
+  -i <image>        Target a single image inside the folder
+  -n <prefix>       Custom output filename prefix (default: folder name)
+  -o <outdir>       Custom output directory (default: <folder>/cleaned)
+  -O                Enable optimization (compress file size, no resize)
+  -R <WxH>          Resize — must be used with -O  e.g. -R 1080x1080
+  -d                Dry run — preview only, nothing is changed
+  -h                Show help
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  BASIC USAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Strip metadata + rename only (no image changes):
+    imgclean -f rich-cotton -p social
+
+  With a custom prefix (rcg-xxxxxx.png instead of rich-cotton-xxxxxx.png):
+    imgclean -f rich-cotton -p social -n rcg
+
+  Custom output folder:
+    imgclean -f rich-cotton -p social -o ./exports/social
+
+  Preview what would happen without touching anything:
+    imgclean -f rich-cotton -p social -d
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SINGLE IMAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Process one specific file:
+    imgclean -f rich-cotton -p social -i "ChatGPT Image May 15, 2026, 02_40_37 PM.png"
+
+  Single file with custom prefix:
+    imgclean -f rich-cotton -p social -i "ChatGPT Image May 15, 2026, 02_40_37 PM.png" -n rcg
+
+  Single file dry run:
+    imgclean -f rich-cotton -p social -i "ChatGPT Image May 15, 2026, 02_40_37 PM.png" -d
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  OPTIMIZATION  (requires: brew install ffmpeg)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Compress file size only, keep original dimensions:
+    imgclean -f rich-cotton -p social -O
+
+  Compress + resize to exact dimensions:
+    imgclean -f rich-cotton -p social -O -R 1080x1080
+    imgclean -f rich-cotton -p web    -O -R 1920x1080
+    imgclean -f rich-cotton -p print  -O -R 3000x3000
+
+  Compress + resize, custom prefix:
+    imgclean -f rich-cotton -p social -O -R 1080x1080 -n rcg
+
+  Compress + resize, custom output folder:
+    imgclean -f rich-cotton -p social -O -R 1080x1080 -o ./exports/social
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  BATCH — FULL FOLDER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  All images in gozeonx:
+    imgclean -f gozeonx -p social
+
+  All images in gozeonx with prefix gzx:
+    imgclean -f gozeonx -p social -n gzx
+
+  All images in rich-cotton, optimize + resize:
+    imgclean -f rich-cotton -p social -O -R 1080x1080 -n rcg
+
+  Dry run entire folder before committing:
+    imgclean -f gozeonx -p social -n gzx -d
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  COMBINED EXAMPLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  rich-cotton → social, prefix rcg, compress only:
+    imgclean -f rich-cotton -p social -n rcg -O
+
+  rich-cotton → web, prefix rcg, resize for web, save to exports:
+    imgclean -f rich-cotton -p web -n rcg -O -R 1920x1080 -o ./exports/web
+
+  gozeonx → social, prefix gzx, dry run first:
+    imgclean -f gozeonx -p social -n gzx -d
+    imgclean -f gozeonx -p social -n gzx
+
+  Single image, compress + resize, custom out:
+    imgclean -f rich-cotton -p social -i "ChatGPT Image May 15, 2026, 03_07_54 PM.png" -O -R 1080x1080 -n rcg -o ./exports
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  OUTPUT NAMING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  If metadata hint found:   <prefix>-<hint>-<random6>.png
+  If no metadata found:     <prefix>-<random6>.png
+
+  Examples:
+    rcg-mothers_day-j5yugq.png
+    gzx-a3f9b2.png
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  - Originals are NEVER touched. Output always goes to a separate folder.
+  - Default output folder is <folder>/cleaned/
+  - -R cannot be used without -O
+  - Always run with -d first on a new folder to preview results
+  - Supports: .jpg  .jpeg  .png  .webp  .gif
