@@ -1,4 +1,8 @@
-# Setup & Usage
+# macOS Setup & Usage
+
+This guide is for macOS users.
+
+If you are on Linux or Windows, use equivalent package manager and install paths for your system.
 
 ## 1. Install dependencies (one-time)
 
